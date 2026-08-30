@@ -20,12 +20,6 @@
 <meta name="twitter:image" content="https://zero-to-frontier.vercel.app/assets/og-image.png">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.tech-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 28px;}
-.tech-tab{background:var(--panel);border:1px solid var(--line);color:var(--sub);padding:9px 16px;border-radius:999px;font-size:0.8rem;cursor:pointer;transition:.2s;}
-.tech-tab:hover{color:var(--ink);}
-.tech-tab.active{background:var(--grad);color:#04121a;border-color:transparent;font-weight:700;}
-.tech-panel{display:none;}
-.tech-panel.active{display:block;}
 .tech-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:26px 28px;margin-bottom:18px;}
 .tech-card h3{margin:0 0 10px;}
 .tech-card .why{color:var(--c1);font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px;}
@@ -71,8 +65,116 @@
     <div class="kicker">Page 04 of 11</div>
     <h1>The working techniques, with real examples</h1>
     <p class="lede">Not history, not theory — the actual methods used day to day: how to structure a prompt, how to prompt for images and video, how to design an agent, and how to vibe-code an app.</p>
-    <div class="tech-tabs" id="techTabs"></div>
-    <div id="techPanels"></div>
+    <nav class="jump-nav" aria-label="Jump to a technique group">
+      <a href="#prompting">Prompting</a>
+      <a href="#visual">Image & Video</a>
+      <a href="#agents">Agents & Automation</a>
+      <a href="#build">Vibe Coding</a>
+    </nav>
+    <section class="stack-sec" id="prompting" aria-labelledby="h-prompting">
+      <h2 id="h-prompting">Prompting</h2>
+      <article class="tech-card">
+        <div class="why">Use for: any non-trivial task where you want reliable, repeatable output</div>
+        <h3>The XML prompt structure</h3>
+        <p>Plain paragraphs of instructions get harder for a model to parse correctly as a prompt grows — it has to guess where one instruction ends and another begins. Wrapping each logical section in a named tag removes that ambiguity, because the model can see exactly where your role definition ends and your task begins.</p>
+   <p>The pattern used across the frontier labs' own documentation: <strong>role → context → task → instructions → constraints → output format</strong>, each in its own tag.</p>
+   <div class="code-block"><span class="tag">&lt;role&gt;</span>You are a senior copy editor for a financial newsletter.<span class="tag">&lt;/role&gt;</span>
+<span class="tag">&lt;context&gt;</span>The newsletter goes to retail investors with basic finance literacy. Past issues avoided jargon like "alpha" or "beta" without defining them.<span class="tag">&lt;/context&gt;</span>
+<span class="tag">&lt;task&gt;</span>Edit the attached draft for clarity and tone.<span class="tag">&lt;/task&gt;</span>
+<span class="tag">&lt;instructions&gt;</span>
+1. Flag any jargon and either define it inline or replace it.
+2. Keep sentences under 25 words where possible.
+3. Preserve the author's voice — don't over-formalize.
+<span class="tag">&lt;/instructions&gt;</span>
+<span class="tag">&lt;constraints&gt;</span>Do not change any numbers or factual claims. Do not add new sections.<span class="tag">&lt;/constraints&gt;</span>
+<span class="tag">&lt;output_format&gt;</span>Return the edited draft only, no commentary.<span class="tag">&lt;/output_format&gt;</span></div>
+   <p><strong>Why this works:</strong> models are trained heavily on structured/marked-up text, so they parse tagged sections with much higher fidelity than an equivalent wall of prose — fewer missed instructions, less drift on long prompts.</p>
+      </article>
+      <article class="tech-card">
+        <div class="why">Use for: when you don't know how to phrase a prompt well yet</div>
+        <h3>The "magic prompt" (meta-prompting)</h3>
+        <p>Instead of writing the perfect prompt yourself, you ask the model to write (or improve) the prompt for you. You describe your goal in plain, messy language, and the model returns a polished, structured prompt you can reuse.</p>
+   <div class="code-block">"I want a prompt that will make you write LinkedIn posts in my voice.
+Here are 3 posts I've written before: [paste examples].
+Write me the ideal system prompt to capture this voice consistently,
+including what tone words, sentence rhythm, and structure to use."</div>
+   <p>The model analyzes your examples and hands back a structured prompt — you're using the model to build your own tools instead of trial-and-erroring the phrasing yourself.</p>
+      </article>
+      <article class="tech-card">
+        <div class="why">Use for: building any reusable assistant, GPT, or agent</div>
+        <h3>The 5-layer context framework</h3>
+        <p>Beyond a single prompt, a durable AI setup needs layered context, each answering a different question:</p>
+   <ul class="mini-list">
+   <li><strong>Identity / role</strong> — who is the model acting as? ("a senior tax attorney," not "a lawyer")</li>
+   <li><strong>World / background context</strong> — what does it need to know about your situation that it can't infer?</li>
+   <li><strong>Task</strong> — what specific outcome are you asking for right now?</li>
+   <li><strong>Instructions</strong> — the step-by-step method for getting there</li>
+   <li><strong>Constraints</strong> — the hard boundaries: what NOT to do, format limits, tone limits</li>
+   </ul>
+   <p>Most one-off prompts only specify task and skip the rest — fine for a single question, but it breaks down the moment you want a reusable assistant that behaves consistently across many conversations.</p>
+      </article>
+    </section>
+    <section class="stack-sec" id="visual" aria-labelledby="h-visual">
+      <h2 id="h-visual">Image & Video</h2>
+      <article class="tech-card">
+        <div class="why">Use for: Midjourney, Flux, SDXL, GPT Image, Nano Banana — any diffusion-style image model</div>
+        <h3>Image prompting: comma-separated keywords</h3>
+        <p>Image prompting is structurally different from chat prompting: instead of full sentences, you list elements separated by commas, like a creative director calling out what's in a shot. The standard element order: <strong>subject → action → environment → atmosphere → camera → lighting</strong>, and whatever you place first gets the most visual weight.</p>
+   <div class="code-block">Alarm clock on a nightstand showing 6 AM, a man sleeping in bed,
+sports-car painting above the bed, side angle shot,
+ultra-modern bedroom, early morning, ultra-realistic, cinematic style.</div>
+   <p><strong>The one critical keyword:</strong> without an explicit style instruction like "ultra-realistic, cinematic style," the model may default to a cartoon, a 3D render, or a random aesthetic — always specify the visual register you want.</p>
+   <p><strong>Camera angle vocabulary worth memorizing:</strong> a <em>Dutch angle</em> (tilted, for tension), a <em>low angle</em> (looking up, for power), a <em>cowboy shot</em> (torso-up framing), a 100mm lens (extreme close-up) versus a 15–20mm lens (wide, good for interiors/landscapes).</p>
+      </article>
+      <article class="tech-card">
+        <div class="why">Use for: Kling, Veo, Runway, Seedance — any text/image-to-video model</div>
+        <h3>Video prompting: natural language, not keywords</h3>
+        <p>Video models need to understand motion, timing, and narrative — so you switch back to full sentences describing what happens, in order.</p>
+   <div class="code-block">The man walks into the kitchen from the hallway on the right.
+He is dead tired and walking very slowly. After he turns the corner,
+he stumbles and falls to his knees, then quickly gets back up and
+continues walking to the coffee machine.</div>
+   <p><strong>Image-to-video beats text-to-video</strong> for control: uploading a reference image as the first frame gives the model a concrete visual anchor instead of a random starting point. Providing both a <strong>start frame and an end frame</strong> is even stronger — the model generates the transition between two states you specified.</p>
+   <p><strong>Character consistency discipline:</strong> reuse the same reference headshot across every prompt in a scene, and describe wardrobe explicitly and identically every time ("white t-shirt," never just "shirt").</p>
+   <p><strong>The professional workflow, honestly:</strong> validate a prompt on a cheap model at low resolution first, then re-run the winning prompt on a premium model at full resolution for the final. Expect to iterate a prompt many times before a shot works.</p>
+      </article>
+    </section>
+    <section class="stack-sec" id="agents" aria-labelledby="h-agents">
+      <h2 id="h-agents">Agents & Automation</h2>
+      <article class="tech-card">
+        <div class="why">Use for: any n8n/Make workflow, Custom GPT, or autonomous agent build</div>
+        <h3>Four rules for designing an agent that actually works</h3>
+        <ul class="mini-list">
+   <li><strong>Scope ruthlessly.</strong> "Personal assistant" fails as a project — too broad. "Weekly expense-report categorizer" ships, because the narrower the scope, the higher the reliability.</li>
+   <li><strong>Give tools, not instructions.</strong> Don't script every step — expose the right tools and let the model figure out the sequence.</li>
+   <li><strong>Plan for failure explicitly.</strong> Every production agent needs a human-in-the-loop checkpoint before anything irreversible, a max-cost ceiling, a max-step limit, and a rollback path.</li>
+   <li><strong>Judge by operational readiness, not benchmark scores.</strong> Measure time-to-resolution, error rate, and real user satisfaction, not leaderboard rank.</li>
+   </ul>
+      </article>
+      <article class="tech-card">
+        <div class="why">Use for: building an assistant that manages email, calendar, and calls — not just chat</div>
+        <h3>The "AI employee" pattern (multi-tool personal agent)</h3>
+        <p>A single-purpose chatbot answers questions. A multi-tool agent is wired into several tools at once — email, calendar, a voice layer for phone calls, and web search — and given a standing goal rather than a single instruction, so it can decide which tool to use at each step.</p>
+   <p>Build pattern in practice: connect the agent platform (n8n, Gumloop, Lindy) to each tool via its native integration or an MCP connector, give the agent a clear escalation rule ("if a request involves money, pause and ask me first"), and test it on read-only tasks before letting it take an action that can't be undone.</p>
+      </article>
+    </section>
+    <section class="stack-sec" id="build" aria-labelledby="h-build">
+      <h2 id="h-build">Vibe Coding</h2>
+      <article class="tech-card">
+        <div class="why">Use for: Cursor, Bolt, Lovable, v0, Replit, Claude Code — any AI-first coding tool</div>
+        <h3>The core loop, and the one rule that prevents disaster</h3>
+        <p>The loop: describe what you want in plain English → the tool generates code → you preview → you describe what to change → repeat. What separates a working app from an unmaintainable mess is one discipline: <strong>write a one-page PRD before your first prompt.</strong></p>
+   <p>A minimal PRD answers three questions before any code exists: what problem are you solving, who is it for, and what does "done" look like. Thirty minutes here routinely saves hours of "fix one bug, introduce two more" later.</p>
+   <div class="tech-stack-row">
+    <div class="stack-pill"><b>Frontend/UI:</b> what the user sees and clicks</div>
+    <div class="stack-pill"><b>Backend:</b> the logic behind the scenes</div>
+    <div class="stack-pill"><b>Database:</b> where data lives (e.g. Supabase)</div>
+    <div class="stack-pill"><b>API:</b> the messenger connecting frontend to backend</div>
+    <div class="stack-pill"><b>Auth:</b> the front door — who's allowed in</div>
+   </div>
+   <p><strong>Non-negotiables regardless of tool:</strong> commit every working state to version control before your next experiment; never let API keys get hardcoded into committed files; don't ship anything you can't explain in one sentence per function.</p>
+      </article>
+    </section>
     <div class="page-next">
       <div class="txt">
         <div class="tag">Next: Use Cases</div>
@@ -99,105 +201,5 @@
   </div>
 </footer>
 <script src="assets/site.js"></script>
-<script>
-const TECH = [
-{id:"prompting",label:"Prompting",cards:[
-  {h:"The XML prompt structure",why:"Use for: any non-trivial task where you want reliable, repeatable output",
-   body:`<p>Plain paragraphs of instructions get harder for a model to parse correctly as a prompt grows — it has to guess where one instruction ends and another begins. Wrapping each logical section in a named tag removes that ambiguity, because the model can see exactly where your role definition ends and your task begins.</p>
-   <p>The pattern used across the frontier labs' own documentation: <strong>role → context → task → instructions → constraints → output format</strong>, each in its own tag.</p>
-   <div class="code-block"><span class="tag">&lt;role&gt;</span>You are a senior copy editor for a financial newsletter.<span class="tag">&lt;/role&gt;</span>
-<span class="tag">&lt;context&gt;</span>The newsletter goes to retail investors with basic finance literacy. Past issues avoided jargon like "alpha" or "beta" without defining them.<span class="tag">&lt;/context&gt;</span>
-<span class="tag">&lt;task&gt;</span>Edit the attached draft for clarity and tone.<span class="tag">&lt;/task&gt;</span>
-<span class="tag">&lt;instructions&gt;</span>
-1. Flag any jargon and either define it inline or replace it.
-2. Keep sentences under 25 words where possible.
-3. Preserve the author's voice — don't over-formalize.
-<span class="tag">&lt;/instructions&gt;</span>
-<span class="tag">&lt;constraints&gt;</span>Do not change any numbers or factual claims. Do not add new sections.<span class="tag">&lt;/constraints&gt;</span>
-<span class="tag">&lt;output_format&gt;</span>Return the edited draft only, no commentary.<span class="tag">&lt;/output_format&gt;</span></div>
-   <p><strong>Why this works:</strong> models are trained heavily on structured/marked-up text, so they parse tagged sections with much higher fidelity than an equivalent wall of prose — fewer missed instructions, less drift on long prompts.</p>`},
-  {h:"The \"magic prompt\" (meta-prompting)",why:"Use for: when you don't know how to phrase a prompt well yet",
-   body:`<p>Instead of writing the perfect prompt yourself, you ask the model to write (or improve) the prompt for you. You describe your goal in plain, messy language, and the model returns a polished, structured prompt you can reuse.</p>
-   <div class="code-block">"I want a prompt that will make you write LinkedIn posts in my voice.
-Here are 3 posts I've written before: [paste examples].
-Write me the ideal system prompt to capture this voice consistently,
-including what tone words, sentence rhythm, and structure to use."</div>
-   <p>The model analyzes your examples and hands back a structured prompt — you're using the model to build your own tools instead of trial-and-erroring the phrasing yourself.</p>`},
-  {h:"The 5-layer context framework",why:"Use for: building any reusable assistant, GPT, or agent",
-   body:`<p>Beyond a single prompt, a durable AI setup needs layered context, each answering a different question:</p>
-   <ul class="mini-list">
-   <li><strong>Identity / role</strong> — who is the model acting as? ("a senior tax attorney," not "a lawyer")</li>
-   <li><strong>World / background context</strong> — what does it need to know about your situation that it can't infer?</li>
-   <li><strong>Task</strong> — what specific outcome are you asking for right now?</li>
-   <li><strong>Instructions</strong> — the step-by-step method for getting there</li>
-   <li><strong>Constraints</strong> — the hard boundaries: what NOT to do, format limits, tone limits</li>
-   </ul>
-   <p>Most one-off prompts only specify task and skip the rest — fine for a single question, but it breaks down the moment you want a reusable assistant that behaves consistently across many conversations.</p>`}
-]},
-{id:"visual",label:"Image & Video",cards:[
-  {h:"Image prompting: comma-separated keywords",why:"Use for: Midjourney, Flux, SDXL, GPT Image, Nano Banana — any diffusion-style image model",
-   body:`<p>Image prompting is structurally different from chat prompting: instead of full sentences, you list elements separated by commas, like a creative director calling out what's in a shot. The standard element order: <strong>subject → action → environment → atmosphere → camera → lighting</strong>, and whatever you place first gets the most visual weight.</p>
-   <div class="code-block">Alarm clock on a nightstand showing 6 AM, a man sleeping in bed,
-sports-car painting above the bed, side angle shot,
-ultra-modern bedroom, early morning, ultra-realistic, cinematic style.</div>
-   <p><strong>The one critical keyword:</strong> without an explicit style instruction like "ultra-realistic, cinematic style," the model may default to a cartoon, a 3D render, or a random aesthetic — always specify the visual register you want.</p>
-   <p><strong>Camera angle vocabulary worth memorizing:</strong> a <em>Dutch angle</em> (tilted, for tension), a <em>low angle</em> (looking up, for power), a <em>cowboy shot</em> (torso-up framing), a 100mm lens (extreme close-up) versus a 15–20mm lens (wide, good for interiors/landscapes).</p>`},
-  {h:"Video prompting: natural language, not keywords",why:"Use for: Kling, Veo, Runway, Seedance — any text/image-to-video model",
-   body:`<p>Video models need to understand motion, timing, and narrative — so you switch back to full sentences describing what happens, in order.</p>
-   <div class="code-block">The man walks into the kitchen from the hallway on the right.
-He is dead tired and walking very slowly. After he turns the corner,
-he stumbles and falls to his knees, then quickly gets back up and
-continues walking to the coffee machine.</div>
-   <p><strong>Image-to-video beats text-to-video</strong> for control: uploading a reference image as the first frame gives the model a concrete visual anchor instead of a random starting point. Providing both a <strong>start frame and an end frame</strong> is even stronger — the model generates the transition between two states you specified.</p>
-   <p><strong>Character consistency discipline:</strong> reuse the same reference headshot across every prompt in a scene, and describe wardrobe explicitly and identically every time ("white t-shirt," never just "shirt").</p>
-   <p><strong>The professional workflow, honestly:</strong> validate a prompt on a cheap model at low resolution first, then re-run the winning prompt on a premium model at full resolution for the final. Expect to iterate a prompt many times before a shot works.</p>`}
-]},
-{id:"agents",label:"Agents & Automation",cards:[
-  {h:"Four rules for designing an agent that actually works",why:"Use for: any n8n/Make workflow, Custom GPT, or autonomous agent build",
-   body:`<ul class="mini-list">
-   <li><strong>Scope ruthlessly.</strong> "Personal assistant" fails as a project — too broad. "Weekly expense-report categorizer" ships, because the narrower the scope, the higher the reliability.</li>
-   <li><strong>Give tools, not instructions.</strong> Don't script every step — expose the right tools and let the model figure out the sequence.</li>
-   <li><strong>Plan for failure explicitly.</strong> Every production agent needs a human-in-the-loop checkpoint before anything irreversible, a max-cost ceiling, a max-step limit, and a rollback path.</li>
-   <li><strong>Judge by operational readiness, not benchmark scores.</strong> Measure time-to-resolution, error rate, and real user satisfaction, not leaderboard rank.</li>
-   </ul>`},
-  {h:"The \"AI employee\" pattern (multi-tool personal agent)",why:"Use for: building an assistant that manages email, calendar, and calls — not just chat",
-   body:`<p>A single-purpose chatbot answers questions. A multi-tool agent is wired into several tools at once — email, calendar, a voice layer for phone calls, and web search — and given a standing goal rather than a single instruction, so it can decide which tool to use at each step.</p>
-   <p>Build pattern in practice: connect the agent platform (n8n, Gumloop, Lindy) to each tool via its native integration or an MCP connector, give the agent a clear escalation rule ("if a request involves money, pause and ask me first"), and test it on read-only tasks before letting it take an action that can't be undone.</p>`}
-]},
-{id:"build",label:"Vibe Coding",cards:[
-  {h:"The core loop, and the one rule that prevents disaster",why:"Use for: Cursor, Bolt, Lovable, v0, Replit, Claude Code — any AI-first coding tool",
-   body:`<p>The loop: describe what you want in plain English → the tool generates code → you preview → you describe what to change → repeat. What separates a working app from an unmaintainable mess is one discipline: <strong>write a one-page PRD before your first prompt.</strong></p>
-   <p>A minimal PRD answers three questions before any code exists: what problem are you solving, who is it for, and what does "done" look like. Thirty minutes here routinely saves hours of "fix one bug, introduce two more" later.</p>
-   <div class="tech-stack-row">
-    <div class="stack-pill"><b>Frontend/UI:</b> what the user sees and clicks</div>
-    <div class="stack-pill"><b>Backend:</b> the logic behind the scenes</div>
-    <div class="stack-pill"><b>Database:</b> where data lives (e.g. Supabase)</div>
-    <div class="stack-pill"><b>API:</b> the messenger connecting frontend to backend</div>
-    <div class="stack-pill"><b>Auth:</b> the front door — who's allowed in</div>
-   </div>
-   <p><strong>Non-negotiables regardless of tool:</strong> commit every working state to version control before your next experiment; never let API keys get hardcoded into committed files; don't ship anything you can't explain in one sentence per function.</p>`}
-]}
-];
-const tabWrap=document.getElementById('techTabs'); const panelWrap=document.getElementById('techPanels');
-tabWrap.setAttribute('role','tablist'); tabWrap.setAttribute('aria-label','Technique category');
-TECH.forEach((sec,i)=>{
-  const tab=document.createElement('button'); tab.className='tech-tab'+(i===0?' active':''); tab.textContent=sec.label;
-  tab.setAttribute('role','tab'); tab.setAttribute('aria-selected',i===0?'true':'false'); tab.id='tab-'+sec.id; tab.setAttribute('aria-controls','panel-'+sec.id);
-  tab.onclick=()=>{
-    document.querySelectorAll('.tech-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
-    tab.classList.add('active'); tab.setAttribute('aria-selected','true');
-    document.querySelectorAll('.tech-panel').forEach(p=>p.classList.remove('active'));
-    document.getElementById('panel-'+sec.id).classList.add('active');
-  };
-  tabWrap.appendChild(tab);
-  const panel=document.createElement('div'); panel.className='tech-panel'+(i===0?' active':''); panel.id='panel-'+sec.id; panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby','tab-'+sec.id);
-  sec.cards.forEach(c=>{
-    const card=document.createElement('div'); card.className='tech-card';
-    card.innerHTML=`<div class="why">${c.why}</div><h3>${c.h}</h3>${c.body}`;
-    panel.appendChild(card);
-  });
-  panelWrap.appendChild(panel);
-});
-</script>
 </body>
 </html>

@@ -26,13 +26,17 @@
 .node-label{font-size:13px;font-weight:700;fill:var(--ink);}
 .node-sub{font-size:10.5px;fill:var(--sub);}
 .gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px;}
-.gcard{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:20px 22px;cursor:pointer;transition:.25s;}
+.gcard{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:20px 22px;transition:border-color .25s,background .25s;}
 .gcard:hover{border-color:rgba(167,139,250,0.4);background:rgba(255,255,255,0.05);}
+.gcard>summary{cursor:pointer;list-style:none;display:block;position:relative;padding-right:26px;}
+.gcard>summary::-webkit-details-marker{display:none;}
+.gcard>summary::after{content:"–";position:absolute;right:0;top:-2px;color:var(--sub2);font-size:1.2rem;line-height:1;}
+.gcard:not([open])>summary::after{content:"+";}
+.gcard>summary:focus-visible{outline:2px solid var(--c1);outline-offset:4px;border-radius:10px;}
 .gcard .gi{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:12px;background:rgba(167,139,250,0.15);}
-.gcard h3{margin:0 0 6px;font-size:1.02rem;}
-.gcard p{margin:0;color:var(--sub);font-size:0.86rem;line-height:1.55;max-height:0;overflow:hidden;transition:max-height .3s ease;}
-.gcard.open p{max-height:400px;margin-top:8px;}
-.gcard .tag{font-size:0.68rem;color:var(--sub2);text-transform:uppercase;letter-spacing:0.06em;}
+.gcard h3{margin:0;font-size:1.02rem;}
+.gcard p{margin:10px 0 0;color:var(--sub);font-size:0.86rem;line-height:1.6;}
+.gcard .gtag{font-size:0.68rem;color:var(--sub2);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:4px;}
 </style>
 </head>
 <body>
@@ -75,7 +79,36 @@
     <h2 id="tree-h">Where the ladder becomes a tree</h2>
     <p class="lede">AI → Machine Learning → Deep Learning → Generative AI nest cleanly inside one another. After that, the picture branches — twice.</p>
     <div class="tree-wrap reveal">
-      <svg id="treeSvg" viewBox="0 0 1080 640" style="width:100%;height:auto;" role="img" aria-describedby="tree-desc"></svg>
+      <svg id="treeSvg" viewBox="0 0 1080 640" style="width:100%;height:auto;min-width:760px;" role="img" aria-describedby="tree-desc">
+        <g><rect x="340" y="20" width="400" height="60" rx="14" fill="rgba(110,231,255,0.10)" stroke="rgba(110,231,255,0.4)" stroke-width="1.2"/><text x="540" y="44" text-anchor="middle" class="node-label">Artificial Intelligence</text><text x="540" y="64" text-anchor="middle" class="node-sub">any technique mimicking intelligent behavior</text></g>
+        <g><rect x="370" y="110" width="340" height="58" rx="14" fill="rgba(110,231,255,0.15)" stroke="rgba(110,231,255,0.5)" stroke-width="1.2"/><text x="540" y="133" text-anchor="middle" class="node-label">Machine Learning</text><text x="540" y="153" text-anchor="middle" class="node-sub">learns patterns from data</text></g>
+        <g><rect x="400" y="198" width="280" height="58" rx="14" fill="rgba(167,139,250,0.18)" stroke="rgba(167,139,250,0.55)" stroke-width="1.2"/><text x="540" y="221" text-anchor="middle" class="node-label">Deep Learning</text><text x="540" y="241" text-anchor="middle" class="node-sub">many-layered neural networks</text></g>
+        <path d="M540,80 C540,95 540,95 540,110" stroke="rgba(110,231,255,0.4)" stroke-width="1.6" fill="none"/>
+        <path d="M540,168 C540,183 540,183 540,198" stroke="rgba(167,139,250,0.4)" stroke-width="1.6" fill="none"/>
+        <g><rect x="70" y="300" width="155" height="52" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/><text x="147.5" y="326" text-anchor="middle" class="node-label">Computer Vision</text></g>
+        <path d="M540,256 C540,278 147.5,278 147.5,300" stroke="rgba(255,255,255,0.15)" stroke-width="1.6" fill="none"/>
+        <g><rect x="240" y="300" width="155" height="52" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/><text x="317.5" y="326" text-anchor="middle" class="node-label">NLP</text></g>
+        <path d="M540,256 C540,278 317.5,278 317.5,300" stroke="rgba(255,255,255,0.15)" stroke-width="1.6" fill="none"/>
+        <g><rect x="410" y="300" width="155" height="52" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/><text x="487.5" y="326" text-anchor="middle" class="node-label">Reinforcement Learning</text></g>
+        <path d="M540,256 C540,278 487.5,278 487.5,300" stroke="rgba(255,255,255,0.15)" stroke-width="1.6" fill="none"/>
+        <g><rect x="580" y="300" width="155" height="52" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/><text x="657.5" y="326" text-anchor="middle" class="node-label">Speech Recognition</text></g>
+        <path d="M540,256 C540,278 657.5,278 657.5,300" stroke="rgba(255,255,255,0.15)" stroke-width="1.6" fill="none"/>
+        <g><rect x="750" y="300" width="155" height="52" rx="14" fill="rgba(52,211,153,0.22)" stroke="rgba(52,211,153,0.6)" stroke-width="1.2"/><text x="827.5" y="326" text-anchor="middle" class="node-label">Generative AI</text></g>
+        <path d="M540,256 C540,278 827.5,278 827.5,300" stroke="rgba(255,255,255,0.15)" stroke-width="1.6" fill="none"/>
+        <g><rect x="500" y="400" width="190" height="52" rx="14" fill="rgba(110,231,255,0.2)" stroke="rgba(110,231,255,0.6)" stroke-width="1.2"/><text x="595" y="426" text-anchor="middle" class="node-label">LLMs — text branch</text></g>
+        <path d="M827.5,352 C827.5,376 595,376 595,400" stroke="rgba(52,211,153,0.35)" stroke-width="1.6" fill="none"/>
+        <g><rect x="720" y="400" width="190" height="52" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/><text x="815" y="426" text-anchor="middle" class="node-label">Diffusion models — image/video/audio</text></g>
+        <path d="M827.5,352 C827.5,376 815,376 815,400" stroke="rgba(52,211,153,0.35)" stroke-width="1.6" fill="none"/>
+        <g><rect x="930" y="400" width="190" height="52" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/><text x="1025" y="426" text-anchor="middle" class="node-label">GANs / VAEs</text></g>
+        <path d="M827.5,352 C827.5,376 1025,376 1025,400" stroke="rgba(52,211,153,0.35)" stroke-width="1.6" fill="none"/>
+        <rect x="490" y="490" width="310" height="110" rx="22" fill="none" stroke="rgba(251,191,36,0.55)" stroke-width="1.4" stroke-dasharray="5,5"/>
+        <g><rect x="520" y="530" width="120" height="44" rx="14" fill="rgba(110,231,255,0.18)" stroke="rgba(110,231,255,0.5)" stroke-width="1.2"/><text x="580" y="546" text-anchor="middle" class="node-label">LLM</text><text x="580" y="566" text-anchor="middle" class="node-sub">core model</text></g>
+        <text x="776" y="518" text-anchor="end" class="node-sub" fill="#fbbf24" font-weight="700">+ tools · planning · memory</text>
+        <text x="514" y="518" class="node-label" fill="#fbbf24" font-size="12">Agentic AI (wrapper, not a ring)</text>
+        <path d="M595,452 C595,491 580,491 580,530" stroke="rgba(251,191,36,0.5)" stroke-width="1.6" fill="none"/>
+        <text x="400" y="290" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="10" font-style="italic">▾ parallel sibling domains, not further nesting</text>
+        <text x="715" y="390" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="10" font-style="italic">▾ branches by output modality</text>
+      </svg>
     </div>
     <p id="tree-desc" class="sr-only">A diagram showing Artificial Intelligence containing Machine Learning, which contains Deep Learning. Deep Learning then branches into five parallel sibling fields: Computer Vision, Natural Language Processing, Reinforcement Learning, Speech Recognition, and Generative AI. Generative AI itself branches by output type into LLMs (the text branch), Diffusion models (image, video, and audio), and GANs or VAEs. Agentic AI is shown as a dashed wrapper drawn around an LLM, adding tools, planning, and memory, rather than as another nested ring.</p>
     <div class="tree-note reveal"><b>Agentic AI is a wrapper, not a nested ring.</b> It sits on top of an LLM — adding tool use, multi-step planning, and memory — instead of being one more circle drawn inside "LLM." Generative AI is reactive (one prompt → one output); agentic AI plans and executes multi-step tasks with reduced human oversight.</div>
@@ -87,7 +120,44 @@
     <div class="kicker">The mechanics</div>
     <h2 id="gloss-h">Nine concepts, defined plainly</h2>
     <p class="lede">Click a card to expand it. Each definition ends with a concrete example, not just an abstract description.</p>
-    <div class="gloss-grid" id="glossGrid"></div>
+    <div class="gloss-grid" id="glossGrid">
+      <details class="gcard" open id="c-1">
+        <summary><span class="gi" aria-hidden="true">🧠</span><span class="gtag">Core mechanic</span><h3>Neural network</h3></summary>
+        <p>Layers of simple units ("neurons") connected by weighted numbers. Data goes in, each neuron does a small weighted calculation, a prediction comes out — repeated multiplication and addition arranged so the network can approximate very complex patterns given enough layers and the right weights.</p>
+      </details>
+      <details class="gcard" open id="c-2">
+        <summary><span class="gi" aria-hidden="true">🎯</span><span class="gtag">Core mechanic</span><h3>Training</h3></summary>
+        <p>Finding good values for all the network's weights. Show it an example, it guesses, you measure the error ("loss"), backpropagation calculates how each weight contributed, gradient descent nudges every weight to reduce the error — repeat millions of times.</p>
+      </details>
+      <details class="gcard" open id="c-3">
+        <summary><span class="gi" aria-hidden="true">🔢</span><span class="gtag">Core mechanic</span><h3>Parameter</h3></summary>
+        <p>One learned weight (or bias) inside the network — a single adjustable dial. Modern models have billions of them; more dials generally means more capacity to represent complex relationships, which is why parameter count is used as a rough, imperfect proxy for capability.</p>
+      </details>
+      <details class="gcard" open id="c-4">
+        <summary><span class="gi" aria-hidden="true">⚡</span><span class="gtag">Architecture</span><h3>Transformer architecture</h3></summary>
+        <p>Older models (RNNs/LSTMs) read text one word at a time, trying to remember everything so far. The 2017 Transformer looks at all words at once using self-attention — every word can consult every other word in parallel, which trains far faster and holds long-range context better.</p>
+      </details>
+      <details class="gcard" open id="c-5">
+        <summary><span class="gi" aria-hidden="true">👁️</span><span class="gtag">Architecture</span><h3>Attention mechanism</h3></summary>
+        <p>Lets a model decide, for each word, how much to "pay attention" to every other word in the input. In "the animal didn't cross the street because it was too tired," attention helps the model learn that "it" means "the animal," not "the street."</p>
+      </details>
+      <details class="gcard" open id="c-6">
+        <summary><span class="gi" aria-hidden="true">🔤</span><span class="gtag">Core mechanic</span><h3>Token / embedding</h3></summary>
+        <p>A token is a chunk of text the model reads at once — often a word or word-piece. An embedding is how a token is represented internally: not as text, but as a long list of numbers positioned so tokens with similar meaning end up near each other in that space.</p>
+      </details>
+      <details class="gcard" open id="c-7">
+        <summary><span class="gi" aria-hidden="true">🛠️</span><span class="gtag">Working with models</span><h3>Fine-tuning vs. prompting vs. RAG</h3></summary>
+        <p>Three ways to shape a model's behavior, in increasing cost: prompting (better instructions, no retraining), RAG (fetch relevant documents at question time, without touching the weights), fine-tuning (retrain the weights themselves — most powerful, most expensive).</p>
+      </details>
+      <details class="gcard" open id="c-8">
+        <summary><span class="gi" aria-hidden="true">🎨</span><span class="gtag">Architecture</span><h3>Multimodality</h3></summary>
+        <p>A model that takes in and/or produces more than one kind of data — text, images, audio, video — through one unified architecture. Images are chopped into patches and audio into clips, converted into the same kind of numerical embeddings used for text.</p>
+      </details>
+      <details class="gcard" open id="c-9">
+        <summary><span class="gi" aria-hidden="true">🤖</span><span class="gtag">Working with models</span><h3>"Agent" vs. chatbot</h3></summary>
+        <p>A chatbot answers one message at a time with no ability to act in the world. An agent is the same underlying model wrapped with tool use (search, code, APIs), multi-step planning, and the ability to decide what to do next on its own.</p>
+      </details>
+    </div>
   </div>
 </section>
 

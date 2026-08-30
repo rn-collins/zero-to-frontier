@@ -20,21 +20,19 @@
 <meta name="twitter:image" content="https://zero-to-frontier.vercel.app/assets/og-image.png">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 28px;}
-.cat-tab{background:var(--panel);border:1px solid var(--line);color:var(--sub);padding:9px 16px;border-radius:999px;font-size:0.8rem;cursor:pointer;transition:.2s;}
-.cat-tab:hover{color:var(--ink);}
-.cat-tab.active{background:var(--grad);color:#04121a;border-color:transparent;font-weight:700;}
-.cat-panel{display:none;}
-.cat-panel.active{display:block;}
 .tpl-card{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:30px 32px;margin-bottom:24px;}
-.tpl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px;}
-.tpl-head h3{margin:0;font-size:1.2rem;}
-.tpl-head p{color:var(--sub);font-size:0.88rem;margin:6px 0 0;max-width:600px;}
-.tpl-toggle{background:var(--panel-solid);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:0.82rem;font-weight:700;cursor:pointer;white-space:nowrap;}
-.tpl-toggle:hover{border-color:rgba(110,231,255,0.4);}
-.tpl-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
-.tpl-body.open{max-height:3000px;margin-top:16px;}
-.tpl-pre{background:#03040a;border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:0.78rem;color:#c9d6f5;white-space:pre-wrap;line-height:1.65;max-height:420px;overflow-y:auto;}
+.tpl-card h4{margin:0 0 6px;font-size:1.15rem;}
+.tpl-desc{color:var(--sub);font-size:0.88rem;margin:0 0 12px;max-width:70ch;}
+.cat-h{font-size:1.5rem;margin:0 0 18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.cat-n{font-size:0.7rem;font-weight:600;color:var(--sub2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;letter-spacing:0.05em;text-transform:uppercase;}
+.tpl-body>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;background:var(--panel-solid);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:0.82rem;font-weight:700;min-height:42px;}
+.tpl-body>summary::-webkit-details-marker{display:none;}
+.tpl-body>summary::before{content:"▸";color:var(--c1);}
+.tpl-body[open]>summary::before{content:"▾";}
+.tpl-body>summary:hover{border-color:rgba(110,231,255,0.45);}
+.tpl-body>summary:focus-visible{outline:2px solid var(--c1);outline-offset:3px;}
+.tpl-pre{margin:14px 0 0;}
+.tpl-pre{overflow-wrap:anywhere;background:#03040a;border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:0.78rem;color:#c9d6f5;white-space:pre-wrap;line-height:1.65;max-height:420px;overflow-y:auto;}
 .tpl-dl{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:0.84rem;font-weight:700;color:var(--c1);text-decoration:none;}
 .tpl-dl:hover{text-decoration:underline;}
 .tpl-source{font-size:0.78rem;color:var(--sub2);margin-top:10px;border-top:1px solid var(--line);padding-top:10px;}
@@ -92,39 +90,22 @@
   <div class="wrap">
     <div class="kicker">Eighteen templates, five categories</div>
     <h2 id="tpl-heading" class="sr-only">Templates</h2>
-    <div class="cat-tabs" id="catTabs"></div>
-    <div id="catPanels"></div>
-    <div class="page-next">
-      <div class="txt">
-        <div class="tag">Next: Frontier &amp; AGI</div>
-        <h2>Now — where does the technology actually stand today?</h2>
-        <p>Today's model landscape, the real numbers, and the genuinely unresolved AGI debate.</p>
-      </div>
-      <a class="btn btn-primary" href="frontier.html">Continue to Frontier &amp; AGI →</a>
-    </div>
-  </div>
-</section>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-col"><h2 class="foot-h">Zero → Frontier</h2><p style="color:var(--sub);font-size:0.88rem;max-width:320px;">A free, fully-sourced guide to understanding artificial intelligence.</p></div>
-      <div class="foot-col"><h2 class="foot-h">Learn</h2><a href="start-here.html">Start Here</a><a href="history.html">History</a><a href="concepts.html">Concepts</a><a href="techniques.html">Techniques</a></div>
-      <div class="foot-col"><h2 class="foot-h">Apply</h2><a href="use-cases.html">Use Cases</a><a href="tools.html">Tools</a><a href="playbooks.html">Playbooks</a><a href="templates.html">Templates</a></div>
-      <div class="foot-col"><h2 class="foot-h">More</h2><a href="frontier.html">Frontier &amp; AGI</a><a href="library.html">Resource Library</a><a href="about.html">About</a></div>
-    </div>
-    <div class="foot-bottom">
-      <div class="foot-disclaimer">Educational reference only, not professional advice of any kind. The Governance templates are starting drafts grounded in the NIST AI RMF and are not a substitute for review by a qualified attorney.</div>
-      <div>Part of the Free University project.</div>
-    </div>
-  </div>
-</footer>
-<script src="assets/site.js"></script>
-<script>
-const CATS = [
-{id:"strategy",label:"Strategy",items:[
-{title:"AI Use Case Inventory Prompt",desc:"Describe your recurring tasks in plain language — the AI builds a structured inventory table showing which ones are worth trying AI on first, and which aren't.",file:"assets/templates/ai-use-case-inventory-prompt.txt",
-content:`AI USE CASE INVENTORY — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+    <nav class="jump-nav" aria-label="Jump to a template category">
+      <a href="#strategy">Strategy (4)</a>
+      <a href="#operations">Operations (4)</a>
+      <a href="#marketing">Marketing (3)</a>
+      <a href="#client">Client Work (3)</a>
+      <a href="#governance">Governance (4)</a>
+    </nav>
+    <section class="stack-sec" id="strategy" aria-labelledby="h-strategy">
+      <h3 id="h-strategy" class="cat-h">Strategy <span class="cat-n">4 templates</span></h3>
+      <article class="tpl-card">
+        <h4>AI Use Case Inventory Prompt</h4>
+        <p class="tpl-desc">Describe your recurring tasks in plain language — the AI builds a structured inventory table showing which ones are worth trying AI on first, and which aren't.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">AI USE CASE INVENTORY — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Copy everything below the line into ChatGPT, Claude,
@@ -171,9 +152,17 @@ you to tell me which ones and why.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"AI Tool Evaluation Prompt",desc:"Paste in a tool's pricing and privacy pages — the AI runs it through six evaluation criteria and gives you a straight adopt/don't-adopt verdict.",file:"assets/templates/ai-tool-evaluation-prompt.txt",
-content:`AI TOOL EVALUATION — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/ai-use-case-inventory-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>AI Tool Evaluation Prompt</h4>
+        <p class="tpl-desc">Paste in a tool's pricing and privacy pages — the AI runs it through six evaluation criteria and gives you a straight adopt/don't-adopt verdict.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">AI TOOL EVALUATION — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Find the pricing page and privacy policy of the AI
@@ -217,9 +206,17 @@ caution, or don't adopt yet — and the single biggest reason why.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"AI Implementation Roadmap Prompt",desc:"Paste your ranked Use Case Inventory — the AI sequences it into a realistic phased rollout instead of trying everything at once.",file:"assets/templates/ai-implementation-roadmap-prompt.txt",
-content:`AI IMPLEMENTATION ROADMAP — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/ai-tool-evaluation-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>AI Implementation Roadmap Prompt</h4>
+        <p class="tpl-desc">Paste your ranked Use Case Inventory — the AI sequences it into a realistic phased rollout instead of trying everything at once.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">AI IMPLEMENTATION ROADMAP — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Run this after you've completed the AI Use Case
@@ -257,9 +254,17 @@ whole point of this roadmap is sequencing, not a wish list.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"AI Vendor Review Prompt",desc:"Paste in details for two or more AI vendors side by side — the AI builds a comparison table and gives you a deciding factor, not just \"it depends.\"",file:"assets/templates/ai-vendor-review-prompt.txt",
-content:`AI VENDOR REVIEW — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/ai-implementation-roadmap-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>AI Vendor Review Prompt</h4>
+        <p class="tpl-desc">Paste in details for two or more AI vendors side by side — the AI builds a comparison table and gives you a deciding factor, not just "it depends."</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">AI VENDOR REVIEW — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Use this when comparing two or more AI vendors/tools
@@ -291,16 +296,25 @@ arbitrarily.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`}
-]},
-{id:"operations",label:"Operations",items:[
-{title:"Meeting Notes & Follow-Up Prompt",desc:"Paste your raw meeting transcript or messy notes — the AI produces decisions, action items with owners, open questions, and a drafted follow-up message.",file:"assets/templates/meeting-notes-prompt.txt",
-content:`MEETING NOTES & FOLLOW-UP — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/ai-vendor-review-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+    </section>
+    <section class="stack-sec" id="operations" aria-labelledby="h-operations">
+      <h3 id="h-operations" class="cat-h">Operations <span class="cat-n">4 templates</span></h3>
+      <article class="tpl-card">
+        <h4>Meeting Notes & Follow-Up Prompt</h4>
+        <p class="tpl-desc">Paste your raw meeting transcript or messy notes — the AI produces decisions, action items with owners, open questions, and a drafted follow-up message.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">MEETING NOTES &amp; FOLLOW-UP — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Paste your raw meeting transcript or rough notes
 where indicated. Works in any chat AI (Claude, ChatGPT, Gemini) or
-a dedicated meeting-notes tool — see the Tools > Meetings & Knowledge
+a dedicated meeting-notes tool — see the Tools &gt; Meetings &amp; Knowledge
 page for a comparison of those.
 
 ---
@@ -329,9 +343,17 @@ rather than silently resolving it one way.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"SOP Drafting Prompt",desc:"Describe a process in messy, unordered language — the AI structures it into a proper Standard Operating Procedure with numbered steps and a completion check.",file:"assets/templates/sop-drafting-prompt.txt",
-content:`SOP DRAFTING — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/meeting-notes-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>SOP Drafting Prompt</h4>
+        <p class="tpl-desc">Describe a process in messy, unordered language — the AI structures it into a proper Standard Operating Procedure with numbered steps and a completion check.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">SOP DRAFTING — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Describe your process in plain, messy language — the
@@ -368,9 +390,17 @@ question rather than inventing a plausible-sounding step.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"Internal FAQ Builder Prompt",desc:"Paste in your team's recurring questions, roughly answered — the AI structures them into a proper internal FAQ and flags any answer that's incomplete.",file:"assets/templates/internal-faq-prompt.txt",
-content:`INTERNAL FAQ BUILDER — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/sop-drafting-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>Internal FAQ Builder Prompt</h4>
+        <p class="tpl-desc">Paste in your team's recurring questions, roughly answered — the AI structures them into a proper internal FAQ and flags any answer that's incomplete.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">INTERNAL FAQ BUILDER — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Paste in the recurring questions your team actually
@@ -401,9 +431,17 @@ give a confident answer, rather than guessing.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"Project Update Prompt",desc:"Paste your raw project notes — the AI produces an honest status update (On track / At risk / Blocked) in the format your specific audience needs.",file:"assets/templates/project-update-prompt.txt",
-content:`PROJECT UPDATE — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/internal-faq-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>Project Update Prompt</h4>
+        <p class="tpl-desc">Paste your raw project notes — the AI produces an honest status update (On track / At risk / Blocked) in the format your specific audience needs.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">PROJECT UPDATE — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Paste in your raw project notes/status and get a
@@ -435,11 +473,20 @@ more concise and outcome-focused for a client or executive.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`}
-]},
-{id:"marketing",label:"Marketing",items:[
-{title:"Content Repurposing Prompt",desc:"Paste one piece of content you've already written — the AI turns it into five social posts, a newsletter version, pull quotes, and a short video script.",file:"assets/templates/content-repurposing-prompt.txt",
-content:`CONTENT REPURPOSING — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/project-update-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+    </section>
+    <section class="stack-sec" id="marketing" aria-labelledby="h-marketing">
+      <h3 id="h-marketing" class="cat-h">Marketing <span class="cat-n">3 templates</span></h3>
+      <article class="tpl-card">
+        <h4>Content Repurposing Prompt</h4>
+        <p class="tpl-desc">Paste one piece of content you've already written — the AI turns it into five social posts, a newsletter version, pull quotes, and a short video script.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">CONTENT REPURPOSING — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Paste one piece of content you've already made
@@ -477,9 +524,17 @@ Constraints:
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"Newsletter Drafting Prompt",desc:"Paste your raw updates or a longer piece — the AI drafts a full newsletter issue with three subject line options and one clear call to action.",file:"assets/templates/newsletter-prompt.txt",
-content:`NEWSLETTER DRAFTING — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/content-repurposing-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>Newsletter Drafting Prompt</h4>
+        <p class="tpl-desc">Paste your raw updates or a longer piece — the AI drafts a full newsletter issue with three subject line options and one clear call to action.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">NEWSLETTER DRAFTING — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Paste in your raw update items or a longer piece of
@@ -511,9 +566,17 @@ statistics or claims I didn't give you.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"Lead Magnet Planner Prompt",desc:"Describe your audience and expertise — the AI proposes five concrete lead magnet ideas and fully outlines the strongest one for your format constraints.",file:"assets/templates/lead-magnet-planner-prompt.txt",
-content:`LEAD MAGNET PLANNER — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/newsletter-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>Lead Magnet Planner Prompt</h4>
+        <p class="tpl-desc">Describe your audience and expertise — the AI proposes five concrete lead magnet ideas and fully outlines the strongest one for your format constraints.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">LEAD MAGNET PLANNER — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Describe your audience and expertise — the AI
@@ -548,11 +611,20 @@ filler options just to hit five.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`}
-]},
-{id:"client",label:"Client Work",items:[
-{title:"Client Onboarding & Proposal Prompt",desc:"Give the AI your real client/project details — it drafts a 3-email onboarding sequence or a full proposal outline, using placeholders for anything you haven't decided yet.",file:"assets/templates/client-onboarding-prompt.txt",
-content:`CLIENT ONBOARDING & PROPOSAL DRAFTING — RUN THIS PROMPT
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/lead-magnet-planner-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+    </section>
+    <section class="stack-sec" id="client" aria-labelledby="h-client">
+      <h3 id="h-client" class="cat-h">Client Work <span class="cat-n">3 templates</span></h3>
+      <article class="tpl-card">
+        <h4>Client Onboarding & Proposal Prompt</h4>
+        <p class="tpl-desc">Give the AI your real client/project details — it drafts a 3-email onboarding sequence or a full proposal outline, using placeholders for anything you haven't decided yet.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">CLIENT ONBOARDING &amp; PROPOSAL DRAFTING — RUN THIS PROMPT
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Fill in your real details about the client/project.
@@ -594,9 +666,17 @@ Constraints:
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"Research Brief for a Client Prompt",desc:"Paste your own verified research notes and sources — the AI turns them into a polished, client-ready brief. It does not do the research or verification for you.",file:"assets/templates/research-brief-prompt.txt",
-content:`RESEARCH BRIEF FOR A CLIENT — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/client-onboarding-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>Research Brief for a Client Prompt</h4>
+        <p class="tpl-desc">Paste your own verified research notes and sources — the AI turns them into a polished, client-ready brief. It does not do the research or verification for you.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">RESEARCH BRIEF FOR A CLIENT — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: After you've done real research (see the Research
@@ -627,9 +707,17 @@ research, not something to fill in yourself.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"Deliverable Review Checklist Prompt",desc:"Paste a finished client deliverable before sending — a final quality pass checking for scope drift, inconsistencies, overpromising, and generic language.",file:"assets/templates/deliverable-review-prompt.txt",
-content:`DELIVERABLE REVIEW CHECKLIST — RUN THIS PROMPT BEFORE SENDING CLIENT WORK
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/research-brief-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>Deliverable Review Checklist Prompt</h4>
+        <p class="tpl-desc">Paste a finished client deliverable before sending — a final quality pass checking for scope drift, inconsistencies, overpromising, and generic language.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">DELIVERABLE REVIEW CHECKLIST — RUN THIS PROMPT BEFORE SENDING CLIENT WORK
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Paste in a finished client deliverable (a report,
@@ -665,11 +753,20 @@ Be specific about what to fix — not just "looks good" or vague praise.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`}
-]},
-{id:"governance",label:"Governance",items:[
-{title:"AI Use Policy Starter Prompt",desc:"Describe your business — the AI drafts a starter AI use policy organized around NIST's AI Risk Management Framework, with a prohibited-uses list specific to your situation.",file:"assets/templates/ai-policy-starter-prompt.txt",source:"Grounded in the NIST AI Risk Management Framework (AI RMF 1.0) — free, official document: <a href=\"https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">nvlpubs.nist.gov ↗</a>. For regulated professions, see also ABA Formal Opinion 512 on lawyers' use of generative AI: <a href=\"https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">americanbar.org ↗</a>.",
-content:`AI USE POLICY STARTER — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/deliverable-review-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+    </section>
+    <section class="stack-sec" id="governance" aria-labelledby="h-governance">
+      <h3 id="h-governance" class="cat-h">Governance <span class="cat-n">4 templates</span></h3>
+      <article class="tpl-card">
+        <h4>AI Use Policy Starter Prompt</h4>
+        <p class="tpl-desc">Describe your business — the AI drafts a starter AI use policy organized around NIST's AI Risk Management Framework, with a prohibited-uses list specific to your situation.</p>
+        <div class="tpl-source">Grounded in the NIST AI Risk Management Framework (AI RMF 1.0) — free, official document: <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">nvlpubs.nist.gov ↗</a>. For regulated professions, see also ABA Formal Opinion 512 on lawyers' use of generative AI: <a href="https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf" target="_blank" rel="noopener noreferrer">americanbar.org ↗</a>.</div>
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">AI USE POLICY STARTER — RUN THIS PROMPT IN YOUR AI TOOL OF CHOICE
 Zero → Frontier — free, ungated, no attribution required
 
 GROUNDING: This prompt is structured around the U.S. National
@@ -734,9 +831,17 @@ regulated industry above.
 For regulated professions specifically, see also: ABA Formal Opinion
 512 on generative AI (lawyers): https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"Human Review Self-Check Prompt",desc:"After any AI drafts something, paste the output back in with this prompt — the AI critically audits its own work against seven checks before you trust it.",file:"assets/templates/human-review-selfcheck-prompt.txt",
-content:`HUMAN REVIEW SELF-CHECK — RUN THIS PROMPT ON AI OUTPUT BEFORE YOU USE IT
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/ai-policy-starter-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>Human Review Self-Check Prompt</h4>
+        <p class="tpl-desc">After any AI drafts something, paste the output back in with this prompt — the AI critically audits its own work against seven checks before you trust it.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">HUMAN REVIEW SELF-CHECK — RUN THIS PROMPT ON AI OUTPUT BEFORE YOU USE IT
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: After an AI tool drafts something for you, paste
@@ -790,9 +895,17 @@ suggestion.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"Approved / Prohibited Use Matrix Prompt",desc:"List your team's actual AI use cases — the AI sorts them into approved, review-required, and prohibited columns, grounded in the same NIST framework as the Policy Starter.",file:"assets/templates/prohibited-use-matrix-prompt.txt",
-content:`APPROVED / PROHIBITED USE MATRIX — RUN THIS PROMPT
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/human-review-selfcheck-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>Approved / Prohibited Use Matrix Prompt</h4>
+        <p class="tpl-desc">List your team's actual AI use cases — the AI sorts them into approved, review-required, and prohibited columns, grounded in the same NIST framework as the Policy Starter.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">APPROVED / PROHIBITED USE MATRIX — RUN THIS PROMPT
 Zero → Frontier — free, ungated, no attribution required
 
 GROUNDING: This pairs with the AI Use Policy Starter Prompt — that
@@ -835,9 +948,17 @@ it as prohibited pending an attorney's input rather than guessing.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`},
-{title:"AI Experimentation Log Prompt",desc:"Paste in what happened after trying a new AI tool or workflow — the AI structures it into an honest log entry, so wins and failures both get recorded, not just wins.",file:"assets/templates/ai-experimentation-log-prompt.txt",
-content:`AI EXPERIMENTATION LOG — RUN THIS PROMPT
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/prohibited-use-matrix-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+      <article class="tpl-card">
+        <h4>AI Experimentation Log Prompt</h4>
+        <p class="tpl-desc">Paste in what happened after trying a new AI tool or workflow — the AI structures it into an honest log entry, so wins and failures both get recorded, not just wins.</p>
+        
+        <details class="tpl-body">
+          <summary>Read the full prompt on this page</summary>
+          <pre class="tpl-pre">AI EXPERIMENTATION LOG — RUN THIS PROMPT
 Zero → Frontier — free, ungated, no attribution required
 
 HOW TO USE THIS: Use this after trying a new AI tool or workflow for
@@ -869,43 +990,36 @@ it defeats the purpose of keeping this record at all.
 
 ---
 
-Free to copy, adapt, and reuse. Part of the Zero → Frontier project.`}
-]}
-];
-const tabWrap=document.getElementById('catTabs'); const panelWrap=document.getElementById('catPanels');
-tabWrap.setAttribute('role','tablist'); tabWrap.setAttribute('aria-label','Template category');
-CATS.forEach((cat,i)=>{
-  const tab=document.createElement('button'); tab.className='cat-tab'+(i===0?' active':''); tab.textContent=cat.label+' ('+cat.items.length+')';
-  tab.setAttribute('role','tab'); tab.setAttribute('aria-selected',i===0?'true':'false'); tab.id='cattab-'+cat.id; tab.setAttribute('aria-controls','catpanel-'+cat.id);
-  tab.onclick=()=>{
-    document.querySelectorAll('#catTabs .cat-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
-    tab.classList.add('active'); tab.setAttribute('aria-selected','true');
-    document.querySelectorAll('#catPanels .cat-panel').forEach(p=>p.classList.remove('active'));
-    document.getElementById('catpanel-'+cat.id).classList.add('active');
-  };
-  tabWrap.appendChild(tab);
-  const panel=document.createElement('div'); panel.className='cat-panel'+(i===0?' active':''); panel.id='catpanel-'+cat.id; panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby','cattab-'+cat.id);
-  cat.items.forEach((t,j)=>{
-    const uid=cat.id+'-'+j;
-    const card=document.createElement('div'); card.className='tpl-card reveal';
-    card.innerHTML=`<div class="tpl-head">
-      <div><h3>${t.title}</h3><p>${t.desc}</p></div>
-      <button class="tpl-toggle" aria-expanded="false" aria-controls="tplbody-${uid}">Read on page</button>
+Free to copy, adapt, and reuse. Part of the Zero → Frontier project.</pre>
+        </details>
+        <a class="tpl-dl" href="assets/templates/ai-experimentation-log-prompt.txt" download><span aria-hidden="true">⬇</span> Download the .txt file</a>
+      </article>
+    </section>
+    <div class="page-next">
+      <div class="txt">
+        <div class="tag">Next: Frontier &amp; AGI</div>
+        <h2>Now — where does the technology actually stand today?</h2>
+        <p>Today's model landscape, the real numbers, and the genuinely unresolved AGI debate.</p>
+      </div>
+      <a class="btn btn-primary" href="frontier.html">Continue to Frontier &amp; AGI →</a>
     </div>
-    ${t.source?`<div class="tpl-source">${t.source}</div>`:''}
-    <div class="tpl-body" id="tplbody-${uid}"><div class="tpl-pre"></div>
-    <a class="tpl-dl" href="${t.file}" download>⬇ Download the .txt file</a></div>`;
-    card.querySelector('.tpl-pre').textContent = t.content;
-    const btn=card.querySelector('.tpl-toggle'); const body=card.querySelector('.tpl-body');
-    btn.addEventListener('click',()=>{
-      const open=body.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open?'true':'false');
-      btn.textContent = open ? 'Hide' : 'Read on page';
-    });
-    panel.appendChild(card);
-  });
-  panelWrap.appendChild(panel);
-});
-</script>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col"><h2 class="foot-h">Zero → Frontier</h2><p style="color:var(--sub);font-size:0.88rem;max-width:320px;">A free, fully-sourced guide to understanding artificial intelligence.</p></div>
+      <div class="foot-col"><h2 class="foot-h">Learn</h2><a href="start-here.html">Start Here</a><a href="history.html">History</a><a href="concepts.html">Concepts</a><a href="techniques.html">Techniques</a></div>
+      <div class="foot-col"><h2 class="foot-h">Apply</h2><a href="use-cases.html">Use Cases</a><a href="tools.html">Tools</a><a href="playbooks.html">Playbooks</a><a href="templates.html">Templates</a></div>
+      <div class="foot-col"><h2 class="foot-h">More</h2><a href="frontier.html">Frontier &amp; AGI</a><a href="library.html">Resource Library</a><a href="about.html">About</a></div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-disclaimer">Educational reference only, not professional advice of any kind. The Governance templates are starting drafts grounded in the NIST AI RMF and are not a substitute for review by a qualified attorney.</div>
+      <div>Part of the Free University project.</div>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

@@ -23,7 +23,8 @@ a{color:var(--c1);}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:0 0 10px 0;z-index:1000;font-weight:700;text-decoration:none;}
 .skip-link:focus{left:0;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--c1); outline-offset:3px; border-radius:8px;}
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, details:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--c1); outline-offset:3px; border-radius:8px;}
+summary{cursor:pointer;}
 
 /* NAV */
 header.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);background:rgba(5,6,10,0.72);border-bottom:1px solid var(--line);}
@@ -157,3 +158,25 @@ footer.site-footer{border-top:1px solid var(--line);padding:56px 0 40px;margin-t
 @media print{.freshness-bar,.progress-chip,.site-nav{display:none!important}.freshness-bar + main{padding-top:0}}
 
 .foot-col .foot-h{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--sub2);margin:0 0 12px;}
+
+
+/* Shared reading-guide block: the editorial framing that tells a reader how to use a page. */
+.read-guide{border-left:3px solid var(--c2);background:rgba(167,139,250,0.07);border-radius:0 14px 14px 0;padding:22px 26px;margin:26px 0 6px;}
+.read-guide h2{font-size:1.25rem;margin:0 0 10px;}
+.read-guide h3{font-size:1rem;margin:18px 0 6px;color:var(--ink);}
+.read-guide p{color:var(--sub);font-size:0.92rem;line-height:1.7;margin:0 0 12px;max-width:74ch;}
+.read-guide p:last-child{margin-bottom:0;}
+.read-guide strong{color:var(--ink);}
+.read-guide ol,.read-guide ul{color:var(--sub);font-size:0.92rem;line-height:1.7;padding-left:22px;margin:0 0 12px;max-width:74ch;}
+.read-guide li{margin-bottom:8px;}
+.read-guide li strong{color:var(--ink);}
+
+/* Stacked content sections replace the old JS tab panels: every group is on the
+   page at once, reachable by anchor, and readable with scripting turned off. */
+.jump-nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 34px;}
+.jump-nav a{font-size:0.8rem;color:var(--sub);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;font-weight:600;}
+.jump-nav a:hover{color:var(--ink);border-color:rgba(110,231,255,0.45);background:rgba(255,255,255,0.06);}
+.jump-nav a:focus-visible{outline:2px solid var(--c1);outline-offset:3px;}
+.stack-sec{padding:0;border-top:none;margin:0 0 52px;scroll-margin-top:150px;}
+.stack-sec>h2{font-size:1.6rem;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+.stack-sec:last-of-type{margin-bottom:12px;}

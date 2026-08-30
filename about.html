@@ -21,13 +21,15 @@
 <link rel="stylesheet" href="assets/style.css">
 <style>
 .faq{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin-bottom:12px;overflow:hidden;}
-.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--ink);font-weight:700;font-size:0.98rem;padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.faq-q:hover{background:rgba(255,255,255,0.03);}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 22px;}
-.faq[data-open="true"] .faq-a{max-height:400px;padding-bottom:20px;}
-.faq-a p{color:var(--sub);font-size:0.9rem;line-height:1.65;margin:0;}
-.faq-plus{transition:.3s;color:var(--sub2);}
-.faq[data-open="true"] .faq-plus{transform:rotate(45deg);color:var(--c1);}
+.faq>summary{cursor:pointer;list-style:none;padding:18px 52px 18px 22px;position:relative;}
+.faq>summary::-webkit-details-marker{display:none;}
+.faq>summary::after{content:"–";position:absolute;right:22px;top:16px;color:var(--sub2);font-size:1.3rem;line-height:1;}
+.faq:not([open])>summary::after{content:"+";}
+.faq>summary:hover{background:rgba(255,255,255,0.03);}
+.faq>summary:focus-visible{outline:2px solid var(--c1);outline-offset:-2px;}
+.faq h3{margin:0;font-weight:700;font-size:0.98rem;color:var(--ink);}
+.faq-a{padding:0 22px 20px;}
+.faq-a p{color:var(--sub);font-size:0.92rem;line-height:1.7;margin:0;max-width:74ch;}
 </style>
 </head>
 <body>
@@ -93,7 +95,32 @@
   <div class="wrap">
     <div class="kicker">Common questions</div>
     <h2 id="faq-h">Frequently asked questions</h2>
-    <div id="faqList"></div>
+    <div id="faqList">
+      <details class="faq" open id="q-1">
+        <summary><h3>Is this affiliated with OpenAI, Anthropic, Google, or any AI company mentioned?</h3></summary>
+        <div class="faq-a"><p>No. This is an independent educational project. Company names appear because their products, research, and public statements are the subject matter being explained and cited — not because of any partnership, sponsorship, or endorsement.</p></div>
+      </details>
+      <details class="faq" open id="q-2">
+        <summary><h3>Is anything on this site paid, gated, or does it collect my information?</h3></summary>
+        <div class="faq-a"><p>No. There is no account, no email capture, no paywall, and no advertising anywhere on this site. Every page here is free to read. Two of the 237 linked resources sit behind Medium's member paywall and are labelled as such in the library; everything else is free at the source.</p></div>
+      </details>
+      <details class="faq" open id="q-3">
+        <summary><h3>How current is the information here?</h3></summary>
+        <div class="faq-a"><p>This project reflects a mid-2026 snapshot. The frontier model landscape, in particular, changes on a timescale of weeks — the Frontier &amp; AGI page and Resource Library are the two places most worth re-checking against their linked primary sources if you're reading this well after publication.</p></div>
+      </details>
+      <details class="faq" open id="q-4">
+        <summary><h3>I found a broken link or an error — how do I report it?</h3></summary>
+        <div class="faq-a"><p>This remains a static educational site. Report a broken link or substantive error to RN Collins through the LinkedIn contact linked from the public portfolio so the source record can be reviewed and corrected.</p></div>
+      </details>
+      <details class="faq" open id="q-5">
+        <summary><h3>Can I share or reuse this site?</h3></summary>
+        <div class="faq-a"><p>Yes — it was built to be shared freely. If you adapt or republish it, please keep the sourcing intact rather than stripping the citations, since the citations are the entire point of the project.</p></div>
+      </details>
+      <details class="faq" open id="q-6">
+        <summary><h3>Is this legal, medical, financial, or professional advice?</h3></summary>
+        <div class="faq-a"><p>No. Everything here is educational and informational. Nothing on this site should be relied on as legal, medical, financial, tax, or other professional advice, and nothing here should be treated as a guarantee of any outcome from using any tool, technique, or model discussed.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -125,27 +152,5 @@
   </div>
 </footer>
 <script src="assets/site.js"></script>
-<script>
-const faqs=[
-["Is this affiliated with OpenAI, Anthropic, Google, or any AI company mentioned?","No. This is an independent educational project. Company names appear because their products, research, and public statements are the subject matter being explained and cited — not because of any partnership, sponsorship, or endorsement."],
-["Is anything on this site paid, gated, or does it collect my information?","No. There is no account, no email capture, no paywall, and no advertising anywhere on this site. Every page here is free to read. Two of the 237 linked resources sit behind Medium's member paywall and are labelled as such in the library; everything else is free at the source."],
-["How current is the information here?","This project reflects a mid-2026 snapshot. The frontier model landscape, in particular, changes on a timescale of weeks — the Frontier &amp; AGI page and Resource Library are the two places most worth re-checking against their linked primary sources if you're reading this well after publication."],
-["I found a broken link or an error — how do I report it?","This remains a static educational site. Report a broken link or substantive error to RN Collins through the LinkedIn contact linked from the public portfolio so the source record can be reviewed and corrected."],
-["Can I share or reuse this site?","Yes — it was built to be shared freely. If you adapt or republish it, please keep the sourcing intact rather than stripping the citations, since the citations are the entire point of the project."],
-["Is this legal, medical, financial, or professional advice?","No. Everything here is educational and informational. Nothing on this site should be relied on as legal, medical, financial, tax, or other professional advice, and nothing here should be treated as a guarantee of any outcome from using any tool, technique, or model discussed."]
-];
-const fl=document.getElementById('faqList');
-faqs.forEach(([q,a])=>{
-  const wrap=document.createElement('div'); wrap.className='faq'; wrap.dataset.open='false';
-  wrap.innerHTML=`<button class="faq-q" aria-expanded="false"><span>${q}</span><span class="faq-plus" aria-hidden="true">+</span></button><div class="faq-a"><p>${a}</p></div>`;
-  const btn=wrap.querySelector('.faq-q');
-  btn.addEventListener('click',()=>{
-    const open = wrap.dataset.open==='true';
-    wrap.dataset.open = open?'false':'true';
-    btn.setAttribute('aria-expanded', open?'false':'true');
-  });
-  fl.appendChild(wrap);
-});
-</script>
 </body>
 </html>

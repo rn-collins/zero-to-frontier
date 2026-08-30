@@ -40,6 +40,23 @@
 .sitemap .sm-t{font-weight:700;font-size:0.94rem;flex:1;}
 .sitemap .sm-d{color:var(--sub);font-size:0.82rem;text-align:right;max-width:360px;}
 @media(max-width:700px){.sitemap .sm-d{display:none;}}
+
+.all-routes{margin-top:34px;}
+.all-routes-h{font-size:1.15rem;margin:30px 0 8px;}
+.all-routes-lede{color:var(--sub);font-size:0.92rem;line-height:1.7;margin:0 0 18px;max-width:74ch;}
+.route-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;}
+.route-card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:20px 22px;}
+.route-card h3{margin:0 0 8px;font-size:1.02rem;}
+.route-card-note{color:var(--sub2);font-size:0.78rem;margin:0 0 12px;}
+.route-card-steps{counter-reset:rstep;list-style:none;padding:0;margin:0;}
+.route-card-steps li{position:relative;padding-left:32px;margin-bottom:10px;font-size:0.86rem;line-height:1.6;}
+.route-card-steps li::before{counter-increment:rstep;content:counter(rstep);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:rgba(110,231,255,0.12);border:1px solid rgba(110,231,255,0.4);color:var(--c1);font-weight:800;font-size:0.7rem;display:flex;align-items:center;justify-content:center;}
+.route-card-steps a{color:var(--sub);text-decoration:none;}
+.route-card-steps a:hover{color:var(--c1);text-decoration:underline;}
+.guard-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;}
+.guard-card{border-left:3px solid var(--c4);background:rgba(251,191,36,0.06);border-radius:0 14px 14px 0;padding:18px 20px;}
+.guard-card h3{margin:0 0 6px;font-size:0.95rem;color:var(--c4);}
+.guard-card p{margin:0;color:var(--sub);font-size:0.86rem;line-height:1.65;}
 </style>
 </head>
 <body>
@@ -128,6 +145,66 @@
         <div class="btn-row" id="routeLinks"></div>
       </div>
     </form>
+
+    <div class="all-routes">
+      <h3 class="all-routes-h">All five routes, written out</h3>
+      <p class="all-routes-lede">The builder above is a convenience. Nothing is hidden behind it — here is every route it can produce, and every human-review rule it can apply, so the page is complete whether or not scripting runs.</p>
+      <div class="route-cards">
+      <article class="route-card" id="route-understand">
+        <h3>If your goal is to understand what AI is and is not</h3>
+        <p class="route-card-note">Take these in order. Fifteen minutes gets you step one; forty-five gets you the first two; two hours gets all three.</p>
+        <ol class="route-card-steps">
+          <li><a href="history.html">History: separate recurring ideas from the current product cycle</a></li>
+          <li><a href="concepts.html">Concepts: build the minimum technical model</a></li>
+          <li><a href="frontier.html">Frontier: identify what remains unsettled</a></li>
+        </ol>
+      </article>
+      <article class="route-card" id="route-use">
+        <h3>If your goal is to use it better on a real task</h3>
+        <p class="route-card-note">Take these in order. Fifteen minutes gets you step one; forty-five gets you the first two; two hours gets all three.</p>
+        <ol class="route-card-steps">
+          <li><a href="techniques.html">Techniques: structure context, task, constraints, and checks</a></li>
+          <li><a href="use-cases.html">Use Cases: inspect a worked application</a></li>
+          <li><a href="templates.html">Templates: adapt one reusable workflow</a></li>
+        </ol>
+      </article>
+      <article class="route-card" id="route-choose">
+        <h3>If your goal is to choose tools without chasing hype</h3>
+        <p class="route-card-note">Take these in order. Fifteen minutes gets you step one; forty-five gets you the first two; two hours gets all three.</p>
+        <ol class="route-card-steps">
+          <li><a href="concepts.html">Concepts: clarify what capability the task requires</a></li>
+          <li><a href="tools.html">Tools: compare categories and current provider evidence</a></li>
+          <li><a href="library.html">Library: verify terms and documentation at the source</a></li>
+        </ol>
+      </article>
+      <article class="route-card" id="route-govern">
+        <h3>If your goal is to set safe rules for a team or project</h3>
+        <p class="route-card-note">Take these in order. Fifteen minutes gets you step one; forty-five gets you the first two; two hours gets all three.</p>
+        <ol class="route-card-steps">
+          <li><a href="concepts.html">Concepts: name the system and affected people</a></li>
+          <li><a href="use-cases.html">Use Cases: map benefits, failures, and reviewers</a></li>
+          <li><a href="playbooks.html">Playbooks: document an approval and escalation workflow</a></li>
+        </ol>
+      </article>
+      <article class="route-card" id="route-build">
+        <h3>If your goal is to build or automate something</h3>
+        <p class="route-card-note">Take these in order. Fifteen minutes gets you step one; forty-five gets you the first two; two hours gets all three.</p>
+        <ol class="route-card-steps">
+          <li><a href="techniques.html">Techniques: choose the smallest workable method</a></li>
+          <li><a href="playbooks.html">Playbooks: define inputs, outputs, review, and failure handling</a></li>
+          <li><a href="templates.html">Templates: create the operating artifact</a></li>
+        </ol>
+      </article>
+      </div>
+      <h3 class="all-routes-h">The three human-review rules</h3>
+      <p class="all-routes-lede">Pick the one that matches the consequence of being wrong, not the one that matches how confident the output sounds. This is the single judgement the rest of the site keeps returning to.</p>
+      <div class="guard-cards">
+        <div class="guard-card"><h3>Low</h3><p>Low stakes still require a quick factual check. Do not paste confidential, personal, privileged, or licensed material into a tool without authorization.</p></div>
+        <div class="guard-card"><h3>Meaningful</h3><p>Use a named human reviewer, preserve important sources, and test the output against a known example before relying on it.</p></div>
+        <div class="guard-card"><h3>Rights, money, health, safety, or reputation</h3><p>Do not treat model output as the decision. Require qualified human review, source verification, documented approval, and a non-AI fallback or escalation path.</p></div>
+      </div>
+    </div>
+
     <div class="standard-grid" aria-label="Standards informing this route builder">
       <div class="standard-card"><h3>UNESCO competencies</h3><p>Human-centred mindset, ethics, foundations and applications, and responsible design—not tool tricks alone.</p></div>
       <div class="standard-card"><h3>NIST AI RMF</h3><p>Govern, map, measure, and manage risk in context, with testing and documentation proportional to impact.</p></div>

@@ -76,7 +76,12 @@
   <div class="wrap">
     <div class="kicker">The state of play</div>
     <h2 id="stats-h">Mid-2026, by the numbers</h2>
-    <div class="stat-grid" id="statGrid"></div>
+    <div class="stat-grid" id="statGrid">
+      <div class="stat"><div class="num">$581.7B</div><div class="lbl">Global corporate AI investment in 2025 — up 130% year over year</div></div>
+      <div class="stat"><div class="num">53%</div><div class="lbl">Of the world's population using generative AI within three years</div></div>
+      <div class="stat"><div class="num">2.7%</div><div class="lbl">The US–China top-model capability gap as of March 2026</div></div>
+      <div class="stat"><div class="num">37%</div><div class="lbl">The gap between agent benchmark scores and real-world performance</div></div>
+    </div>
     <div class="frontier-body reveal">
       <p>No single "best" model — OpenAI, Anthropic, Google, and Chinese labs including DeepSeek are locked in a closely matched race with frequent leapfrogging. Reasoning models (chain-of-thought at inference time, starting with OpenAI's o1) proved that scaling <strong>test-time compute</strong> — not just parameters — is its own axis of progress. DeepSeek-R1 (Jan 2025) then upended assumptions about cost, matching top reasoning performance far more cheaply and triggering a roughly 17% single-day Nvidia stock drop.</p>
       <p><strong>Agentic AI is the dominant narrative</strong> — models that browse, code, and operate computers autonomously — but real-world deployments still show roughly a 37% gap between lab benchmark scores and real-world performance. Generalization beyond curated tasks remains the honest, current weak point.</p>
@@ -138,10 +143,5 @@
   </div>
 </footer>
 <script src="assets/site.js"></script>
-<script>
-const stats=[["$581.7B","Global corporate AI investment in 2025 — up 130% year over year"],["53%","Of the world's population using generative AI within three years"],["2.7%","The US–China top-model capability gap as of March 2026"],["37%","The gap between agent benchmark scores and real-world performance"]];
-const sg=document.getElementById('statGrid');
-stats.forEach(([n,l])=>{ const s=document.createElement('div'); s.className='stat reveal'; s.innerHTML=`<div class="num">${n}</div><div class="lbl">${l}</div>`; sg.appendChild(s); });
-</script>
 </body>
 </html>
